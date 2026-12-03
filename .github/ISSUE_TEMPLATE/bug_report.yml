@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in nitro-apple-signin does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most `SIGN_IN_FAILED` errors (`ASAuthorizationError` 1000) come from a missing capability or entitlement. Check the [setup guide](https://github.com/nhonn/nitro-apple-signin/blob/main/packages/nitro-apple-signin/README.md#set-up-ios) and [CONTRIBUTING.md](https://github.com/nhonn/nitro-apple-signin/blob/main/CONTRIBUTING.md#before-you-open-an-issue) first.
+        Never paste identity tokens, authorization codes, user identifiers or private keys.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest code that shows the problem, including the `AppleSignIn.signIn` options.
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: error-code
+    attributes:
+      label: Error code
+      description: The result of `getAppleSignInErrorCode(error)`, or the `AppleSignInResult` type.
+      placeholder: SIGN_IN_FAILED
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message and native logs
+      description: The full `error.message`, plus relevant Xcode console lines (filter by `AuthenticationServices` or `NitroAppleSignIn`).
+      render: text
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms
+      multiple: true
+      options:
+        - iOS
+        - Android
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Package and SDK versions, plus the device or simulator.
+      value: |
+        - nitro-apple-signin:
+        - nitro-ui-renderer:
+        - nitro-core:
+        - Xcode:
+        - Device or simulator, OS version:
+        - Signed in to an Apple ID on the device:
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I followed the iOS setup in the README.
+          required: true
+        - label: I searched existing issues.
+          required: true

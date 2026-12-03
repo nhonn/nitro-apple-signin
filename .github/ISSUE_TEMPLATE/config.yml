@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sign in with Apple setup
+    url: https://github.com/nhonn/nitro-apple-signin/blob/main/packages/nitro-apple-signin/README.md#set-up-ios
+    about: The Sign in with Apple capability, entitlements and App ID configuration.
