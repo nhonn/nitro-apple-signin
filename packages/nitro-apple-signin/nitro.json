@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["applesignin"],
+  "apple": {
+    "moduleName": "NitroAppleSignIn"
+  },
+  "android": {
+    "namespace": ["applesignin"],
+    "cxxLibName": "NitroAppleSignIn"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}
