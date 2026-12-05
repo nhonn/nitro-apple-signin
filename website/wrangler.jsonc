@@ -1,0 +1,14 @@
+// Cloudflare Workers static assets. Deploy with `bun run deploy` from website/.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nitro-apple-signin-docs",
+  "compatibility_date": "2026-12-05",
+  // Needs the otterspark.xyz zone on the same Cloudflare account; wrangler creates the DNS record.
+  "routes": [{ "pattern": "nitro-apple-signin.otterspark.xyz", "custom_domain": true }],
+  "assets": {
+    "directory": "./build",
+    // Docusaurus with trailingSlash: false emits docs/page.html for /docs/page.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+}

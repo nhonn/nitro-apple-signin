@@ -1,0 +1,85 @@
+.preview {
+  margin: 24px 0;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  padding: 32px 20px;
+  background: var(--ds-surface);
+  transition: background-color 150ms ease;
+}
+
+.stageDark {
+  background: var(--ds-charcoal);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 44px;
+  max-width: 100%;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--ds-font);
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--ds-hairline);
+  background: var(--ds-canvas);
+}
+
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.groupLabel {
+  min-width: 96px;
+  font-family: var(--ds-mono);
+  font-size: 13px;
+  color: var(--ds-steel);
+}
+
+.pill {
+  padding: 5px 12px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-canvas);
+  color: var(--ds-primary);
+  font-family: var(--ds-mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.pill:hover {
+  background: var(--ds-surface);
+}
+
+.pillActive,
+.pillActive:hover {
+  border-color: var(--ds-primary);
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
