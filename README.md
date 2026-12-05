@@ -9,12 +9,13 @@ Sign in with Apple for [NitroUI](https://nitro-ui.com) apps: Apple's `Authentica
 bun add nitro-apple-signin
 ```
 
-Requires `nitro-ui-renderer` 0.3.x and the `nitro-core` nightly it ships with. Setup and API: [package README](packages/nitro-apple-signin/README.md).
+Requires `nitro-ui-renderer` 0.3.x and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
 
 | Path                                                         | Contents                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`packages/nitro-apple-signin`](packages/nitro-apple-signin) | The published package: `AppleSignIn` spec, Swift and Kotlin implementations, and the Swift package. See its [README](packages/nitro-apple-signin/README.md).                                                                                           |
 | [`example`](example)                                         | A NitroUI app that calls every API, with a "Sign in with Apple" button styled to Apple's guidelines that you can copy (`example/src/AppleSignInButton.tsx`).                                                                                           |
+| [`website`](website)                                         | The [documentation site](https://nitro-apple-signin.otterspark.xyz) (Docusaurus, deployed to Cloudflare Workers). Run it with `cd website && bun install && bun run start`.                                                                            |
 | [`.agents/skills`](.agents/skills)                           | Nitro and NitroUI agent skills from [margelo/react-native-skills](https://github.com/margelo/react-native-skills/tree/main/skills) and [margelo/nitro-ui](https://github.com/margelo/nitro-ui/tree/main/.agents/skills), pinned in `skills-lock.json`. |
 
 ## Develop
