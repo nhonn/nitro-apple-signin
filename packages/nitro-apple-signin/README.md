@@ -13,7 +13,7 @@ bun run nitro-ui prepare
 
 The NitroUI CLI finds the package through its `nitro.json`, generates its bindings with the app's Nitrogen, and links its Swift package into the iOS build and its Kotlin sources into the Android runtime library.
 
-`nitro-core` is a peer dependency: the app's NitroUI release provides it, so the app keeps a single copy. The package supports NitroUI 0.3.x (`nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`).
+`nitro-core` is a peer dependency: the app's NitroUI release provides it, so the app keeps a single copy. The package supports NitroUI 0.3.x and 0.4.x (`nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`).
 
 ## Set up iOS
 

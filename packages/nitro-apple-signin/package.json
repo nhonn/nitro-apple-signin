@@ -1,6 +1,6 @@
 {
   "name": "nitro-apple-signin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sign in with Apple for NitroUI apps: AuthenticationServices on iOS, built with Nitro 1.0.",
   "type": "module",
   "module": "./src/index.ts",
@@ -32,7 +32,7 @@
   },
   "peerDependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
-    "nitro-ui-renderer": "^0.3.0"
+    "nitro-ui-renderer": ">=0.3.0 <0.5.0"
   },
   "devDependencies": {
     "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",

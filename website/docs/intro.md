@@ -37,7 +37,7 @@ The package ships no UI. The [example app](resources/example-app.md) has a "Sign
 
 | Requirement         | Version                                               |
 | ------------------- | ----------------------------------------------------- |
-| NitroUI             | 0.3.x (`nitro-ui-renderer` `^0.3.0`)                  |
+| NitroUI             | 0.3.x or 0.4.x (`nitro-ui-renderer` `>=0.3.0 <0.5.0`) |
 | `nitro-core` (peer) | `1.0.0-alpha.nightly.137.gd4793c40b8b8`, from NitroUI |
 | iOS                 | 16 or newer                                           |
 | Apple Developer     | An App ID with **Sign in with Apple** enabled         |

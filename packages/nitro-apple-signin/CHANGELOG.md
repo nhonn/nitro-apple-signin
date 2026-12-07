@@ -4,6 +4,14 @@ All notable changes to `nitro-apple-signin` are documented here. The format foll
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
+### Changed
+
+- Supports NitroUI 0.4.x: the `nitro-ui-renderer` peer range is now `>=0.3.0 <0.5.0`. NitroUI 0.4.0 ships the same `nitro-core` nightly, so no native changes are needed.
+
+## [0.1.0] - 2026-12-03
+
 ### Added
 
 - `AppleSignIn` Nitro module for NitroUI apps: Sign in with Apple through `AuthenticationServices` on iOS, with Swift and Kotlin implementations. Peer-depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` (NitroUI 0.3.x).

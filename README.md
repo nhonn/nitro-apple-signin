@@ -9,7 +9,7 @@ Sign in with Apple for [NitroUI](https://nitro-ui.com) apps: Apple's `Authentica
 bun add nitro-apple-signin
 ```
 
-Requires `nitro-ui-renderer` 0.3.x and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
+Requires `nitro-ui-renderer` 0.3.x or 0.4.x and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
 
 | Path                                                         | Contents                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -33,7 +33,7 @@ bun run test:android # native harness tests in the example app, on a running emu
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the native tests and pull request checklist, and the [changelog](packages/nitro-apple-signin/CHANGELOG.md) for releases.
 
-The workspace pins `nitro-core` and `nitrogen` to the nightly that NitroUI 0.3.0 depends on, so the package and the NitroUI CLI share one copy.
+The workspace pins `nitro-core` and `nitrogen` to the nightly that NitroUI 0.3.x and 0.4.x depend on, so the package and the NitroUI CLI share one copy.
 
 ## Run the example
 
