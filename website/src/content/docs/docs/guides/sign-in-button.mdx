@@ -3,9 +3,7 @@ title: Sign-in button
 description: A copyable Sign in with Apple button styled to Apple's Human Interface Guidelines.
 ---
 
-import AppleSignInButtonPreview from '@site/src/components/AppleSignInButtonPreview'
-
-# Sign-in button
+import AppleSignInButtonPreview from '../../../../components/AppleSignInButtonPreview'
 
 The package ships no UI. The example app has an `AppleSignInButton` built from NitroUI views on top of `AppleSignIn.signIn`, styled to [Apple's Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/sign-in-with-apple). Copy these two files into your app:
 
@@ -14,7 +12,7 @@ The package ships no UI. The example app has an `AppleSignInButton` built from N
 
 ## Preview
 
-<AppleSignInButtonPreview />
+<AppleSignInButtonPreview client:load />
 
 A web rendering of the same colors, labels and metrics as `AppleSignInButton.tsx`: 44 pt high, 16 pt horizontal padding, a 17 pt logo and 17 pt semibold label 6 pt apart, and 0.38 opacity while disabled or busy.
 

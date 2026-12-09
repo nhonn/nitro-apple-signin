@@ -3,8 +3,6 @@ title: Credential state
 description: Detect revoked and transferred Apple IDs at launch.
 ---
 
-# Credential state
-
 A user can stop using their Apple ID with your app at any time from Settings. `getCredentialState(userId)` asks Apple whether the stored user still authorizes the app.
 
 ```ts
@@ -33,7 +31,7 @@ Call it on launch with the `credential.user` you saved after sign-in.
 | `notFound`    | The user never signed in to this app with this Apple ID, or the device has no Apple ID. | Sign out.              |
 | `transferred` | The app moved to another developer team.                                                | Migrate the user's ID. |
 
-:::info notFound for a valid user
+:::note[notFound for a valid user]
 `notFound` also appears when the user ID belongs to another app or developer team, or when the device is signed in to a different Apple ID.
 :::
 

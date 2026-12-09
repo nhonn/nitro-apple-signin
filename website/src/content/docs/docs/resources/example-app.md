@@ -3,14 +3,12 @@ title: Example app
 description: Run the NitroUI example that calls every API.
 ---
 
-# Example app
-
 [`example/`](https://github.com/nhonn/nitro-apple-signin/tree/main/example) is a NitroUI app that calls every API: the HIG-styled `AppleSignInButton`, a sign-in with nonce and state, a credential-state check, and an option to forget the credential. On Android it shows that Sign in with Apple is unavailable.
 
 | File                                       | Contents                                                                |
 | ------------------------------------------ | ----------------------------------------------------------------------- |
 | `example/src/App.tsx`                      | The screen that calls `isSupported`, `signIn` and `getCredentialState`. |
-| `example/src/AppleSignInButton.tsx`        | The copyable [sign-in button](../guides/sign-in-button.mdx).            |
+| `example/src/AppleSignInButton.tsx`        | The copyable [sign-in button](/docs/guides/sign-in-button).             |
 | `example/ios/NitroUI/NitroUI.entitlements` | The Sign in with Apple entitlement.                                     |
 | `example/__tests__`                        | Native harness tests for iOS and Android.                               |
 

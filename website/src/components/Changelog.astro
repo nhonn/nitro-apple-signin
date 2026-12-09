@@ -1,0 +1,8 @@
+---
+import { compiledContent } from '../../../packages/nitro-apple-signin/CHANGELOG.md'
+
+// The page title is already the H1: drop the file's own "# Changelog" heading.
+const html = (await compiledContent()).replace(/^\s*<h1[^>]*>.*?<\/h1>/s, '')
+---
+
+<Fragment set:html={html} />

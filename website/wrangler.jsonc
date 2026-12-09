@@ -6,8 +6,8 @@
   // Needs the otterspark.xyz zone on the same Cloudflare account; wrangler creates the DNS record.
   "routes": [{ "pattern": "nitro-apple-signin.otterspark.xyz", "custom_domain": true }],
   "assets": {
-    "directory": "./build",
-    // Docusaurus with trailingSlash: false emits docs/page.html for /docs/page.
+    "directory": "./dist",
+    // Astro with build.format 'file' and trailingSlash 'never' emits docs/page.html for /docs/page.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
   },

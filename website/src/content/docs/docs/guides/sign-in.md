@@ -3,9 +3,7 @@ title: Signing in
 description: Scopes, nonce, state, cancellation and first-sign-in data.
 ---
 
-# Signing in
-
-`AppleSignIn.signIn(options?)` shows Apple's sign-in sheet and resolves an [`AppleCredential`](../api/types.md#applecredential), or `undefined` when the user cancels.
+`AppleSignIn.signIn(options?)` shows Apple's sign-in sheet and resolves an [`AppleCredential`](/docs/api/types#applecredential), or `undefined` when the user cancels.
 
 ```ts
 const credential = await AppleSignIn.signIn({
@@ -29,7 +27,7 @@ All options are optional; `signIn()` with no argument asks for no scopes.
 
 Apple returns `email` and `fullName` only the **first** time a user signs in to your app. Later sign-ins leave both `undefined`, even with the scopes requested. Store them, or send them to your backend, as soon as you receive them.
 
-:::warning Store first-sign-in data immediately
+:::caution[Store first-sign-in data immediately]
 If you drop the email or name on the first sign-in, later sign-ins will not bring them back.
 :::
 
@@ -47,7 +45,7 @@ If you drop the email or name on the first sign-in, later sign-ins will not brin
 | `state`             | The `state` you passed.                                                                               |
 | `email`, `fullName` | First sign-in only, when the scope was requested.                                                     |
 
-Save `user`: it is the key for [`getCredentialState`](credential-state.md).
+Save `user`: it is the key for [`getCredentialState`](/docs/guides/credential-state).
 
 ## Cancellation
 
@@ -60,7 +58,7 @@ if (credential === undefined) return // user cancelled
 
 ## One sign-in at a time
 
-Only one sign-in runs at a time. A call made while the sheet is showing rejects with `IN_PROGRESS`. Guard your button against double taps, as the [example button](sign-in-button.mdx) does.
+Only one sign-in runs at a time. A call made while the sheet is showing rejects with `IN_PROGRESS`. Guard your button against double taps, as the [example button](/docs/guides/sign-in-button) does.
 
 ## Presentation
 

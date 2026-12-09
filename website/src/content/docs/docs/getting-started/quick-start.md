@@ -3,8 +3,6 @@ title: Quick start
 description: The smallest working sign-in and launch check.
 ---
 
-# Quick start
-
 ## Sign in
 
 ```ts
@@ -27,7 +25,7 @@ if (AppleSignIn.isSupported()) {
 
 - `isSupported()` is synchronous: `true` on iOS, `false` on Android. Use it to decide whether to show the button.
 - `signIn` resolves `undefined` when the user closes the sheet. That is not an error.
-- `rawNonce` is a random, single-use string you generate. See [Backend verification](../guides/backend-verification.md).
+- `rawNonce` is a random, single-use string you generate. See [Backend verification](/docs/guides/backend-verification).
 - `sendToBackend` and `saveUserId` are your code.
 
 ## Check the credential at launch
@@ -53,6 +51,6 @@ try {
 
 Where to go next:
 
-- [Signing in](../guides/sign-in.md): scopes, first-sign-in data and concurrency.
-- [Sign-in button](../guides/sign-in-button.mdx): a ready-made button.
-- [Errors and troubleshooting](../guides/errors.md).
+- [Signing in](/docs/guides/sign-in): scopes, first-sign-in data and concurrency.
+- [Sign-in button](/docs/guides/sign-in-button): a ready-made button.
+- [Errors and troubleshooting](/docs/guides/errors).

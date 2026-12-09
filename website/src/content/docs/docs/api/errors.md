@@ -3,8 +3,6 @@ title: Errors
 description: getAppleSignInErrorCode, AppleSignInErrorCode and appleSignInErrorCodes.
 ---
 
-# Errors
-
 ```ts
 import {
   appleSignInErrorCodes,

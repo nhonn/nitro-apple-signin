@@ -1,0 +1,182 @@
+---
+title: Sign in with Apple for NitroUI
+description: 'Sign in with Apple for NitroUI apps: AuthenticationServices on iOS, built with Nitro 1.0.'
+template: splash
+editUrl: false
+banner:
+  content: 'Sign in with Apple for NitroUI 0.3. <a href="/docs/getting-started/quick-start">Read the quick start</a>'
+hero:
+  title: Sign in with Apple<br />for NitroUI apps
+  tagline: "<strong>v0.1.1</strong> · A Nitro 1.0 module for NitroUI. Apple's AuthenticationServices on iOS, with no third-party SDK. Typed credentials, hashed nonces and tagged errors, and a clean NOT_SUPPORTED on Android."
+  actions:
+    - text: Get started
+      link: /docs/getting-started/quick-start
+      icon: right-arrow
+    - text: API reference
+      link: /docs/api/apple-sign-in
+      variant: secondary
+---
+
+import { CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components'
+
+```bash
+bun add nitro-apple-signin
+```
+
+## Three methods, nothing extra
+
+Sign in, check the credential, read the error. The whole surface fits on one page.
+
+<CardGrid>
+  <LinkCard
+    title="Apple's native sheet"
+    description="signIn(options?) · AuthenticationServices on iOS. Cancelling resolves undefined, not an error. iOS 16+."
+    href="/docs/guides/sign-in"
+  />
+  <LinkCard
+    title="Catch revoked users"
+    description="getCredentialState · Check the stored user ID at launch and sign out revoked or unknown users. 4 states."
+    href="/docs/guides/credential-state"
+  />
+  <LinkCard
+    title="Hashed nonce"
+    description="nonce · Pass the raw value; Apple gets its hash. Ready for Firebase and Supabase. SHA-256."
+    href="/docs/guides/backend-verification"
+  />
+  <LinkCard
+    title="Tagged errors"
+    description="getAppleSignInErrorCode · Every native failure carries a [CODE] tag you can switch on. 5 codes."
+    href="/docs/api/errors"
+  />
+</CardGrid>
+
+## Built for real sign-in flows
+
+The details Apple leaves to you, handled in the module or documented here.
+
+<CardGrid>
+  <LinkCard
+    title="No third-party SDK"
+    description="Swift on top of Apple's AuthenticationServices and CryptoKit."
+    href="/docs/guides/platforms"
+  />
+  <LinkCard
+    title="Name and email"
+    description="fullName and email scopes, delivered on the first sign-in."
+    href="/docs/guides/sign-in"
+  />
+  <LinkCard
+    title="Backend-ready tokens"
+    description="Identity token, single-use authorization code and stable user ID."
+    href="/docs/guides/backend-verification"
+  />
+  <LinkCard
+    title="Request state"
+    description="An opaque state value comes back unchanged in the credential."
+    href="/docs/api/types"
+  />
+  <LinkCard
+    title="One at a time"
+    description="A second sign-in while the sheet shows rejects with IN_PROGRESS."
+    href="/docs/guides/sign-in"
+  />
+  <LinkCard
+    title="Clear failures"
+    description="SIGN_IN_FAILED messages include the ASAuthorizationError number."
+    href="/docs/guides/errors"
+  />
+  <LinkCard
+    title="Safe on Android"
+    description="isSupported() is false; other calls reject with NOT_SUPPORTED."
+    href="/docs/guides/platforms"
+  />
+  <LinkCard
+    title="HIG button to copy"
+    description="The example ships a Sign in with Apple button in three styles."
+    href="/docs/guides/sign-in-button"
+  />
+</CardGrid>
+
+## A few lines per flow
+
+Sign in, check the credential at launch, and branch on typed error codes. [Read the guides](/docs/guides/sign-in).
+
+<Tabs>
+  <TabItem label="Sign in">
+
+```ts
+import { AppleSignIn } from 'nitro-apple-signin'
+
+if (AppleSignIn.isSupported()) {
+  const credential = await AppleSignIn.signIn({
+    scopes: ['fullName', 'email'],
+    nonce: rawNonce,
+  })
+  if (credential !== undefined) {
+    // Email and name arrive only on the first sign-in.
+    await sendToBackend(credential.identityToken, credential.email)
+    saveUserId(credential.user)
+  }
+}
+```
+
+  </TabItem>
+  <TabItem label="Launch check">
+
+```ts
+import { AppleSignIn } from 'nitro-apple-signin'
+
+// Sign out users who revoked access in Settings.
+const state = await AppleSignIn.getCredentialState(storedUserId)
+if (state === 'revoked' || state === 'notFound') signOut()
+```
+
+  </TabItem>
+  <TabItem label="Errors">
+
+```ts
+import { AppleSignIn, getAppleSignInErrorCode } from 'nitro-apple-signin'
+
+try {
+  await AppleSignIn.signIn({ scopes: ['email'] })
+} catch (error) {
+  switch (getAppleSignInErrorCode(error)) {
+    case 'IN_PROGRESS':
+      return // a sign-in is already showing
+    case 'SIGN_IN_FAILED':
+      return showSetupHint()
+    default:
+      throw error
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+<div class="home-stats not-content">
+  <div>
+    <strong>3</strong>
+    <span>Static methods on AppleSignIn</span>
+  </div>
+  <div>
+    <strong>5</strong>
+    <span>Tagged error codes</span>
+  </div>
+  <div>
+    <strong>4</strong>
+    <span>Credential states</span>
+  </div>
+  <div>
+    <strong>iOS 16+</strong>
+    <span>Minimum iOS version</span>
+  </div>
+</div>
+
+<div class="home-promo">
+
+## Add Sign in with Apple today
+
+Enable the capability, add one entitlement, call signIn. [Start the setup →](/docs/getting-started/installation)
+
+</div>

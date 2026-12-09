@@ -1,10 +1,9 @@
 {
-  "extends": "@docusaurus/tsconfig",
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "baseUrl": ".",
-    "strict": true,
-    "types": ["@docusaurus/module-type-aliases", "@docusaurus/theme-classic"]
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
   },
-  "include": ["src", "docusaurus.config.ts", "sidebars.ts"],
-  "exclude": [".docusaurus", "build", "node_modules"]
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "node_modules"]
 }

@@ -3,8 +3,6 @@ title: Types
 description: AppleCredential, AppleSignInOptions and the other exported types.
 ---
 
-# Types
-
 ```ts
 import type {
   AppleCredential,

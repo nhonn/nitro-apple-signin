@@ -3,8 +3,6 @@ title: Platform differences
 description: What each method does on iOS and on Android.
 ---
 
-# Platform differences
-
 | Method                       | iOS                                                  | Android                      |
 | ---------------------------- | ---------------------------------------------------- | ---------------------------- |
 | `isSupported()`              | `true`                                               | `false`                      |

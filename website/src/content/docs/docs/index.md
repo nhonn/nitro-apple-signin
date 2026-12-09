@@ -1,10 +1,9 @@
 ---
-slug: /
-title: Overview
+title: nitro-apple-signin
+sidebar:
+  label: Overview
 description: Sign in with Apple for NitroUI apps, built on Nitro 1.0.
 ---
-
-# nitro-apple-signin
 
 Sign in with Apple for [NitroUI](https://nitro-ui.com) apps. On iOS it calls Apple's `AuthenticationServices` directly, with no third-party SDK. It is a Nitro 1.0 module (`nitro-core`) with a Swift implementation for iOS and a Kotlin one for Android.
 
@@ -31,7 +30,7 @@ const credential = await AppleSignIn.signIn({ scopes: ['fullName', 'email'] })
 - Cancelling the sheet resolves `undefined` instead of rejecting.
 - Every failure carries a `[CODE]` tag you can branch on.
 
-The package ships no UI. The [example app](resources/example-app.md) has a "Sign in with Apple" button styled to Apple's Human Interface Guidelines that you can copy: see [Sign-in button](guides/sign-in-button.mdx).
+The package ships no UI. The [example app](/docs/resources/example-app) has a "Sign in with Apple" button styled to Apple's Human Interface Guidelines that you can copy: see [Sign-in button](/docs/guides/sign-in-button).
 
 ## Requirements
 
@@ -44,6 +43,6 @@ The package ships no UI. The [example app](resources/example-app.md) has a "Sign
 
 ## Next steps
 
-1. [Install](getting-started/installation.md) the package.
-2. [Set up iOS](getting-started/ios-setup.md): the capability and the entitlement.
-3. Follow the [quick start](getting-started/quick-start.md).
+1. [Install](/docs/getting-started/installation) the package.
+2. [Set up iOS](/docs/getting-started/ios-setup): the capability and the entitlement.
+3. Follow the [quick start](/docs/getting-started/quick-start).

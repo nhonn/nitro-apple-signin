@@ -18,8 +18,8 @@ DerivedData/
 **/.cxx/
 packages/*/android/build/
 coverage/
-website/build/
-website/.docusaurus/
+website/dist/
+website/.astro/
 website/.wrangler/
 *.log
 

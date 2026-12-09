@@ -3,8 +3,6 @@ title: Contributing
 description: Set up the repo, run the checks and work on the docs.
 ---
 
-# Contributing
-
 Bug reports, fixes and documentation improvements are welcome. The full guide is [CONTRIBUTING.md](https://github.com/nhonn/nitro-apple-signin/blob/main/CONTRIBUTING.md).
 
 ## Set up
@@ -46,11 +44,12 @@ Native tests use [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harne
 
 ## Work on the docs
 
-The site is a standalone Docusaurus project in `website/`, outside the Bun workspace:
+The site is a standalone [Astro Starlight](https://starlight.astro.build) project in `website/`, outside the Bun workspace:
 
 ```bash
 cd website
 bun install
-bun run start   # dev server with live reload
-bun run build   # production build; fails on broken links
+bun run dev     # dev server with live reload
+bun run build   # production build into dist/; fails on broken links
+bun run check   # type-check with astro check
 ```

@@ -3,8 +3,6 @@ title: Backend verification
 description: Send the identity token, nonce and authorization code to your server.
 ---
 
-# Backend verification
-
 The credential is only proof of identity once your backend has verified it. Send the backend the `identityToken`, the raw nonce you generated, the `authorizationCode`, and on the first sign-in the `email` and `fullName`.
 
 ```ts
@@ -34,7 +32,7 @@ Pass the **raw** nonce to `signIn`. The module hashes it with SHA-256 (lowercase
 
 A custom backend hashes the raw nonce it received and compares it to the token's `nonce` claim.
 
-:::info Generate nonces securely
+:::note[Generate nonces securely]
 The nonce must be unpredictable and used once. The example app builds one with `Math.random()` only for demonstration; production apps should use a cryptographically secure source, ideally a nonce issued by your backend.
 :::
 

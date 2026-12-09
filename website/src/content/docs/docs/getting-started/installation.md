@@ -3,8 +3,6 @@ title: Installation
 description: Add nitro-apple-signin to a NitroUI app.
 ---
 
-# Installation
-
 ```bash
 bun add nitro-apple-signin
 bun run nitro-ui prepare
@@ -21,7 +19,7 @@ bun run nitro-ui prepare
 
 `nitro-core` is a peer dependency so the app keeps a single copy: the app's NitroUI release brings it.
 
-:::warning Pinned nightly
+:::caution[Pinned nightly]
 `nitro-core` is pinned to an exact nightly, the one NitroUI 0.3.x and 0.4.x depend on. If your app resolves a different `nitro-core`, the generated bindings and the runtime will not match. Stay on NitroUI 0.3.x or 0.4.x.
 :::
 
@@ -32,4 +30,4 @@ bun run nitro-ui prepare
 | iOS      | Swift package `NitroAppleSignIn`, iOS 16+ | `ios/` and the generated Swift bindings               |
 | Android  | Kotlin class `HybridAppleSignIn`          | `android/src/main/java/com/margelo/nitro/applesignin` |
 
-Next: [set up iOS](ios-setup.md).
+Next: [set up iOS](/docs/getting-started/ios-setup).

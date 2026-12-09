@@ -3,15 +3,13 @@ title: Errors and troubleshooting
 description: Read error codes and fix the common setup failures.
 ---
 
-# Errors and troubleshooting
-
 Nitro carries only an error's message across the native bridge, so every native failure starts with a `[CODE]` tag, for example:
 
 ```text
 [IN_PROGRESS] Another Apple sign-in is already running.
 ```
 
-`getAppleSignInErrorCode(error)` reads the tag back and returns an [`AppleSignInErrorCode`](../api/errors.md), or `undefined` for anything else.
+`getAppleSignInErrorCode(error)` reads the tag back and returns an [`AppleSignInErrorCode`](/docs/api/errors), or `undefined` for anything else.
 
 ```ts
 import { AppleSignIn, getAppleSignInErrorCode } from 'nitro-apple-signin'
@@ -50,7 +48,7 @@ A `SIGN_IN_FAILED` message ends with the underlying `ASAuthorizationError` numbe
 
 AuthenticationServices reports all of these as the same `unknown` error:
 
-- The app lacks the `com.apple.developer.applesignin` entitlement. See [iOS setup](../getting-started/ios-setup.md).
+- The app lacks the `com.apple.developer.applesignin` entitlement. See [iOS setup](/docs/getting-started/ios-setup).
 - The App ID does not have **Sign in with Apple** enabled.
 - The device or simulator is not signed in to an Apple ID.
 
@@ -64,7 +62,7 @@ Expected. Apple offers no native Sign in with Apple on Android. Check `AppleSign
 
 ### `IN_PROGRESS` on a double tap
 
-A second `signIn` call while the sheet is showing rejects. Disable the button while sign-in runs, as the [example button](sign-in-button.mdx) does.
+A second `signIn` call while the sheet is showing rejects. Disable the button while sign-in runs, as the [example button](/docs/guides/sign-in-button) does.
 
 ## Reporting a bug
 
