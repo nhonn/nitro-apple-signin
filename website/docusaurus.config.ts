@@ -68,9 +68,9 @@ const config: Config = {
     },
     // Black promo banner above the nav. Links are root-relative: include baseUrl if it is not '/'.
     announcementBar: {
-      id: 'release-0-1-0',
+      id: 'release-0-1-2',
       content:
-        'Sign in with Apple for NitroUI 0.3. <a href="/docs/getting-started/quick-start">Read the quick start</a>',
+        'Sign in with Apple for NitroUI 0.3–0.6. <a href="/docs/getting-started/quick-start">Read the quick start</a>',
       isCloseable: true,
     },
     navbar: {
