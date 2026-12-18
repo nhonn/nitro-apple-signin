@@ -1,6 +1,6 @@
 {
   "name": "nitro-apple-signin",
-  "version": "0.1.2",
+  "version": "0.1.3-beta.1",
   "description": "Sign in with Apple for NitroUI apps: AuthenticationServices on iOS, built with Nitro 1.0.",
   "type": "module",
   "module": "./src/index.ts",

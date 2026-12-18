@@ -4,6 +4,14 @@ All notable changes to `nitro-apple-signin` are documented here. The format foll
 
 ## [Unreleased]
 
+## [0.1.3-beta.1] - 2026-12-18
+
+Prerelease to test publishing from CI. The package code is the same as 0.1.2.
+
+### Added
+
+- Releases publish to npm from CI with provenance; prereleases go to the `next` dist-tag.
+
 ## [0.1.2] - 2026-12-17
 
 ### Changed
