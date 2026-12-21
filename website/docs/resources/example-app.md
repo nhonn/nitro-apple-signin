@@ -16,10 +16,10 @@ description: Run the NitroUI example that calls every API.
 
 ## Configure signing
 
-The iOS target already has the Sign in with Apple entitlement. A real sign-in also needs an App ID with **Sign in with Apple** enabled in your team. Put your team and bundle identifier in `example/.env`, which `example/ios/Signing.xcconfig` reads:
+The iOS target already has the Sign in with Apple entitlement. A real sign-in also needs an App ID with **Sign in with Apple** enabled in your team. Put your team and bundle identifier in `example/.env.local`. NitroUI passes its `NITRO_PUBLIC_*` keys to the iOS build settings, which `example/ios/Signing.xcconfig` reads:
 
 ```bash
-cp example/.env.example example/.env   # then set APPLE_TEAM_ID and APP_BUNDLE_ID
+cp example/.env.example example/.env.local   # then set NITRO_PUBLIC_APPLE_TEAM_ID and NITRO_PUBLIC_APP_BUNDLE_ID
 ```
 
 Sign the device or simulator in to an Apple ID.
