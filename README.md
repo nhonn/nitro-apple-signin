@@ -11,7 +11,7 @@ Sign in with Apple for [NitroUI](https://nitro-ui.com) apps: Apple's `Authentica
 bun add nitro-apple-signin
 ```
 
-Requires `nitro-ui-renderer` 0.3.x through 0.6.x and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
+Requires `nitro-ui-renderer` 0.3.x through 0.7.x and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
 
 | Path                                                         | Contents                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -52,14 +52,14 @@ bun run test:android # native harness tests in the example app, on a running emu
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the native tests and pull request checklist, and the [changelog](packages/nitro-apple-signin/CHANGELOG.md) for releases.
 
-The workspace pins `nitro-core` and `nitrogen` to the nightly that NitroUI 0.3.x through 0.6.x depend on, so the package and the NitroUI CLI share one copy.
+The workspace pins `nitro-core` and `nitrogen` to the nightly that NitroUI 0.3.x through 0.7.x depend on, so the package and the NitroUI CLI share one copy.
 
 ## Run the example
 
-The example's iOS target already has the Sign in with Apple entitlement (`example/ios/NitroUI/NitroUI.entitlements`). A real sign-in also needs an App ID with **Sign in with Apple** enabled in your team. Put your team and bundle identifier in `example/.env` (read by `example/ios/Signing.xcconfig`), and sign the device or simulator in to an Apple ID:
+The example's iOS target already has the Sign in with Apple entitlement (`example/ios/NitroUI/NitroUI.entitlements`). A real sign-in also needs an App ID with **Sign in with Apple** enabled in your team. Put your team and bundle identifier in `example/.env.local` (NitroUI passes its `NITRO_PUBLIC_*` keys to the iOS build settings, which `example/ios/Signing.xcconfig` reads), and sign the device or simulator in to an Apple ID:
 
 ```sh
-cp example/.env.example example/.env   # then set APPLE_TEAM_ID and APP_BUNDLE_ID
+cp example/.env.example example/.env.local   # then set NITRO_PUBLIC_APPLE_TEAM_ID and NITRO_PUBLIC_APP_BUNDLE_ID
 ```
 
 Then:

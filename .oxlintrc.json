@@ -9,5 +9,10 @@
     "no-unused-vars": "off",
     "react/react-in-jsx-scope": "off"
   },
-  "ignorePatterns": ["**/nitrogen/generated/**", "**/.nitro/**", "**/.build/**"]
+  "ignorePatterns": [
+    "**/nitrogen/generated/**",
+    "**/.nitro/**",
+    "**/.build/**",
+    "**/nitro-env.d.ts"
+  ]
 }

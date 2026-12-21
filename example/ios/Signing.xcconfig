@@ -1,9 +1,8 @@
+// Signing for a real Sign in with Apple test. Placeholders below; set real values in example/.env.local
+// (gitignored). `nitro-ui prepare` writes its NITRO_PUBLIC_* keys into NitroUI.xcconfig, which overrides these.
+NITRO_PUBLIC_APPLE_TEAM_ID =
+NITRO_PUBLIC_APP_BUNDLE_ID = com.example.example
 #include "../.nitro/NitroUI.xcconfig"
-// Signing for a real Sign in with Apple test. Placeholders below; set real values in example/.env
-// (gitignored), whose KEY=value lines are valid xcconfig settings.
-APPLE_TEAM_ID =
-APP_BUNDLE_ID = com.example.example
-#include? "../.env"
 
-DEVELOPMENT_TEAM = $(APPLE_TEAM_ID)
-PRODUCT_BUNDLE_IDENTIFIER = $(APP_BUNDLE_ID)
+DEVELOPMENT_TEAM = $(NITRO_PUBLIC_APPLE_TEAM_ID)
+PRODUCT_BUNDLE_IDENTIFIER = $(NITRO_PUBLIC_APP_BUNDLE_ID)
