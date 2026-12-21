@@ -1,0 +1,90 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+// The old site's 24px line icons, stroked in the text colour.
+const icons = {
+  user: ["M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0", "M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"],
+  lock: ["M6 10h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z", "M8 10V7a4 4 0 0 1 8 0v3"],
+  server: [
+    "M5 4h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
+    "M5 13h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z",
+    "M7 7.5h.01M7 16.5h.01",
+  ],
+  refresh: ["M20 12a8 8 0 1 1-2.3-5.6", "M20 4v4h-4"],
+  shield: ["M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z", "M9 12l2 2 4-4"],
+  warning: ["M12 3l9.5 17h-19z", "M12 10v4M12 17.5h.01"],
+  minus: ["M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0", "M8 12h8"],
+  pill: ["M7 8h10a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8z", "M8 12h8"],
+};
+
+const features = [
+  {
+    title: "No third-party SDK",
+    description: "Swift on top of Apple's AuthenticationServices and CryptoKit.",
+    href: "/guides/platforms",
+    paths: icons.shield,
+  },
+  {
+    title: "Name and email",
+    description: "fullName and email scopes, delivered on the first sign-in.",
+    href: "/guides/sign-in",
+    paths: icons.user,
+  },
+  {
+    title: "Backend-ready tokens",
+    description: "Identity token, single-use authorization code and stable user ID.",
+    href: "/guides/backend-verification",
+    paths: icons.server,
+  },
+  {
+    title: "Request state",
+    description: "An opaque state value comes back unchanged in the credential.",
+    href: "/api/types",
+    paths: icons.lock,
+  },
+  {
+    title: "One at a time",
+    description: "A second sign-in while the sheet shows rejects with IN_PROGRESS.",
+    href: "/guides/sign-in",
+    paths: icons.refresh,
+  },
+  {
+    title: "Clear failures",
+    description: "SIGN_IN_FAILED messages include the ASAuthorizationError number.",
+    href: "/guides/errors",
+    paths: icons.warning,
+  },
+  {
+    title: "Safe on Android",
+    description: "isSupported() is false; other calls reject with NOT_SUPPORTED.",
+    href: "/guides/platforms",
+    paths: icons.minus,
+  },
+  {
+    title: "HIG button to copy",
+    description: "The example ships a Sign in with Apple button in three styles.",
+    href: "/guides/sign-in-button",
+    paths: icons.pill,
+  },
+];
+---
+
+<section class="pt-16 md:pt-20">
+  <SectionHeader title="Built for real sign-in flows" subtitle="The details Apple leaves to you, handled in the module or documented here." />
+  <div class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-4">
+    {features.map((feature) => (
+      <a
+        href={feature.href}
+        class="flex flex-col rounded-[24px] border border-border bg-card p-6 text-inherit no-underline transition-[border-color,box-shadow] duration-150 hover:border-primary hover:text-inherit hover:shadow-[rgba(0,0,0,0.04)_0_1px_2px_0]"
+      >
+        <span class="mb-7 flex size-13 items-center justify-center rounded-2xl bg-muted text-heading">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {feature.paths.map((d) => <path d={d} />)}
+          </svg>
+        </span>
+        <h3 class="m-0 text-xl font-semibold leading-[1.4] text-heading">{feature.title}</h3>
+        <p class="mt-2 mb-0 text-sm leading-normal text-muted-foreground">{feature.description}</p>
+      </a>
+    ))}
+  </div>
+</section>
