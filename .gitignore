@@ -18,9 +18,6 @@ DerivedData/
 **/.cxx/
 packages/*/android/build/
 coverage/
-website/build/
-website/.docusaurus/
-website/.wrangler/
 *.log
 
 # Editors

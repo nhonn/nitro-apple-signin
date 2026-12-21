@@ -24,8 +24,6 @@ jobs:
           bun-version-file: package.json
       # Also generates the bindings and prepares the example through the postinstall scripts.
       - run: bun install --frozen-lockfile
-      # Type-aware lint resolves website/tsconfig.json, which extends @docusaurus/tsconfig.
-      - run: bun install --cwd website --frozen-lockfile
       - run: bun run lint
       - run: bun run format:check
       - run: bun run typecheck

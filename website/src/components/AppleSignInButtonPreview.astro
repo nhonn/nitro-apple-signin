@@ -1,0 +1,114 @@
+---
+/**
+ * A web rendering of example/src/AppleSignInButton.tsx: the same `styles`,
+ * `labels` and layout metrics (height 44, horizontal padding 16, gap 6, 17pt
+ * logo and label, corner radius 6, opacity 0.38 when inactive). The pills
+ * switch its props in place.
+ */
+const buttonStyles = {
+  black: { background: "#000000", border: "none", content: "#ffffff", stage: "#f7f8fa" },
+  white: { background: "#ffffff", border: "none", content: "#000000", stage: "#222222" },
+  whiteOutline: { background: "#ffffff", border: "1px solid #000000", content: "#000000", stage: "#222222" },
+};
+
+const labels = {
+  signIn: "Sign in with Apple",
+  signUp: "Sign up with Apple",
+  continue: "Continue with Apple",
+};
+
+const groups = [
+  { prop: "buttonStyle", values: Object.keys(buttonStyles) },
+  { prop: "text", values: Object.keys(labels) },
+  { prop: "disabled", values: ["false", "true"] },
+];
+
+// example/src/assets/apple-logo.svg
+const appleLogoPath =
+  "M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701";
+
+const initial = buttonStyles.black;
+---
+
+<div
+  data-apple-button-preview
+  data-styles={JSON.stringify(buttonStyles)}
+  data-labels={JSON.stringify(labels)}
+  class="my-6 overflow-hidden rounded-2xl border border-border"
+>
+  <div data-stage class="flex min-h-40 items-center justify-center px-5 py-8 transition-colors" style={{ background: initial.stage }}>
+    <div
+      data-button
+      class="inline-flex h-11 max-w-full select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-4 text-[17px] font-semibold"
+      style={{
+        background: initial.background,
+        color: initial.content,
+        border: initial.border,
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif",
+      }}
+    >
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d={appleLogoPath} /></svg>
+      <span data-label>{labels.signIn}</span>
+    </div>
+  </div>
+  <div class="flex flex-col gap-3 border-t border-border bg-card px-5 py-4">
+    {groups.map((group) => (
+      <div role="radiogroup" aria-label={group.prop} data-prop={group.prop} class="flex flex-wrap items-center gap-2">
+        <span class="min-w-24 font-mono text-[13px] text-muted-foreground">{group.prop}</span>
+        {group.values.map((value, index) => (
+          <button
+            type="button"
+            role="radio"
+            data-value={value}
+            aria-checked={index === 0 ? "true" : "false"}
+            class="cursor-pointer rounded-full border border-border bg-card px-3 py-[5px] font-mono text-[13px] text-heading transition-colors hover:bg-muted aria-checked:border-primary aria-checked:bg-primary aria-checked:text-primary-foreground"
+          >
+            {value}
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  type Colors = { background: string; border: string; content: string; stage: string };
+
+  function bind() {
+    for (const root of document.querySelectorAll<HTMLElement>("[data-apple-button-preview]")) {
+      if (root.dataset.bound) continue;
+      root.dataset.bound = "true";
+      const styles: Record<string, Colors> = JSON.parse(root.dataset.styles ?? "{}");
+      const labels: Record<string, string> = JSON.parse(root.dataset.labels ?? "{}");
+      const stage = root.querySelector<HTMLElement>("[data-stage]");
+      const button = root.querySelector<HTMLElement>("[data-button]");
+      const label = root.querySelector<HTMLElement>("[data-label]");
+      const state: Record<string, string> = { buttonStyle: "black", text: "signIn", disabled: "false" };
+
+      const render = () => {
+        const colors = styles[state.buttonStyle];
+        if (stage) stage.style.background = colors.stage;
+        if (button) {
+          button.style.background = colors.background;
+          button.style.color = colors.content;
+          button.style.border = colors.border;
+          button.style.opacity = state.disabled === "true" ? "0.38" : "1";
+        }
+        if (label) label.textContent = labels[state.text];
+      };
+
+      for (const group of root.querySelectorAll<HTMLElement>("[data-prop]")) {
+        const options = [...group.querySelectorAll<HTMLButtonElement>("[data-value]")];
+        for (const option of options) {
+          option.addEventListener("click", () => {
+            state[group.dataset.prop ?? ""] = option.dataset.value ?? "";
+            for (const other of options) other.setAttribute("aria-checked", String(other === option));
+            render();
+          });
+        }
+      }
+    }
+  }
+  bind();
+  document.addEventListener("astro:page-load", bind);
+</script>
