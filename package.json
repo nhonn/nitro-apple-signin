@@ -10,7 +10,7 @@
     "example"
   ],
   "scripts": {
-    "postinstall": "bun run specs",
+    "postinstall": "git config core.hooksPath .githooks || true; bun run specs",
     "specs": "bun run --cwd packages/nitro-apple-signin specs",
     "typecheck": "bun run --cwd packages/nitro-apple-signin typecheck && bun run --cwd example typecheck",
     "test": "cd packages/nitro-apple-signin && bun test",
