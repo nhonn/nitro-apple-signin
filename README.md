@@ -11,7 +11,7 @@ Sign in with Apple for [NitroUI](https://nitro-ui.com) apps: Apple's `Authentica
 bun add nitro-apple-signin
 ```
 
-Requires `nitro-ui-renderer` 0.3.x through 0.7.x and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
+Requires `nitro-ui-renderer` 0.3.0 or later and the `nitro-core` nightly it ships with. Docs: [nitro-apple-signin.otterspark.xyz](https://nitro-apple-signin.otterspark.xyz). Setup and API: [package README](packages/nitro-apple-signin/README.md).
 
 | Path                                                         | Contents                                                                                                                                                                                                                                               |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

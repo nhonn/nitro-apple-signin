@@ -6,7 +6,7 @@ All notable changes to `nitro-apple-signin` are documented here. The format foll
 
 ### Changed
 
-- Supports NitroUI 0.7.x: the `nitro-ui-renderer` peer range is now `>=0.3.0 <0.8.0`. NitroUI 0.7.0 still ships `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`, so no native changes are needed. The example app now uses NitroUI 0.7.0.
+- Supports NitroUI 0.7.0 and later releases: the `nitro-ui-renderer` peer range is now `>=0.3.0`, with no upper bound (was `>=0.3.0 <0.7.0`). NitroUI 0.7.0 still ships `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`, so no native changes are needed. The example app now uses NitroUI 0.7.0.
 
 ## [0.1.3-beta.1] - 2026-12-18
 
