@@ -73,6 +73,8 @@ bun run android --device <adb-serial>   # shows that Sign in with Apple is unava
 
 Restore the skills on a fresh clone with `bunx skills install`.
 
+Part of [OtterSpark OSS](https://oss.otterspark.xyz/).
+
 ## License
 
 [MIT](LICENSE)
